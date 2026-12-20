@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เมนูวันนี้</title>
+<meta name="claude:search" content="แอปช่วยเลือกเมนูอาหารประจำวันจากคลังกว่า 400 เมนู ทั้งไทย (ร้านตามสั่ง อีสาน เหนือ ใต้) จีน ญี่ปุ่น เกาหลี อิตาลี และอาหารนานาชาติ พร้อมสูตรและขั้นตอนละเอียด สุ่มเมนูแบบไม่ซ้ำ จัดแผนอาหาร 7 วันพร้อมรายการซื้อของ และบันทึกว่ากินอะไรไปแล้ว คล้ายตัวสุ่มเมนูกับแพลนเนอร์อาหารประจำสัปดาห์ หน้าตาเป็นการ์ดจานอาหารบนแถบสีขมิ้น">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16120d);--ink:light-dark(#1f1812,#f4ece1);--sub:light-dark(#6d6257,#b7ab9c);--band:light-dark(#ffc83d,#2e2308);--bink:light-dark(#1f1812,#ffd65c);--card:light-dark(#fff6df,#231c13);--plate:light-dark(#ffffff,#3a3024);--line:light-dark(#eadcc2,#41372a);--acc:light-dark(#d9381e,#ff6e4d);--acci:#fff;--ok:light-dark(#2b8a3e,#74d68a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Prompt,"IBM Plex Sans Thai",system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,4vw)}
+.hide{display:none!important}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:500}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acci)}
+.sub{color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:var(--bink);padding-top:20px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+header h1{font-size:clamp(34px,7vw,52px);line-height:1.05}
+header p{margin:6px 0 0;font-size:16px}
+.serv{display:flex;align-items:center;gap:4px;background:var(--bg);color:var(--ink);border-radius:999px;padding:4px}
+.serv button{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:22px;line-height:1}
+.serv span{min-width:74px;text-align:center;font-weight:600}
+.hctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hbtn{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 18px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);font-weight:600;max-width:100%}
+.hbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;min-height:46px;display:flex;align-items:center;padding:8px 18px;border-radius:14px 14px 0 0;text-decoration:none;color:inherit;font-weight:600;font-size:16px}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+</style>
+<header><div class="wrap">
+ <div class="top">
+  <div><h1>เมนูวันนี้</h1><p><span id="nMenus">449</span> เมนูกินได้ทุกวัน · สุ่มแบบไม่ซ้ำ · จัดแผนทั้งสัปดาห์</p></div>
+  <div class="hctl"><button id="houseBtn" class="hbtn" data-house="1" aria-label="บ้านและสมาชิก"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg><span id="houseName">บ้านของเรา</span></button>
+  <div class="serv" role="group" aria-label="จำนวนคนที่กิน"><button id="sMinus" aria-label="ลดจำนวนคน">−</button><span id="sVal">5 คน</span><button id="sPlus" aria-label="เพิ่มจำนวนคน">+</button></div></div>
+ </div>
+ <nav id="nav" aria-label="หน้า"><a href="#random">สุ่มเมนู</a><a href="#plan">แผนสัปดาห์</a><a href="#library">คลังเมนู</a><a href="#history">ประวัติ</a></nav>
+</div></header>
+
+<style>
+main{padding-block:20px 56px}
+#load{padding:40px 0;font-size:17px}
+.fbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.fbar select{min-height:44px;padding:8px 32px 8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;max-width:100%}
+.tog{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:500}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:inline-flex;background:var(--card);border-radius:14px;padding:4px;gap:4px}
+.seg button{min-height:42px;padding:6px 18px;border:0;border-radius:10px;background:none;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.big{min-height:56px;padding:12px 28px;border:0;border-radius:16px;background:var(--acc);color:var(--acci);font:600 19px Prompt,"IBM Plex Sans Thai",sans-serif}
+.rollrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 18px}
+.rollrow p{margin:0;font-size:15px}
+.todaybar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 16px;border-radius:14px;border:1.5px dashed var(--line);margin-bottom:6px}
+.todaybar b{font-family:Prompt,sans-serif;font-weight:600}
+.link{border:0;background:none;padding:6px 2px;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--acc)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:16px;border-radius:20px;background:var(--card)}
+.plate{width:96px;height:96px;display:block}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--sub)}
+.tag i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.card h3{font-size:21px;margin:2px 0}
+.en{margin:0;font-size:14px;color:var(--sub)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.pill{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.pill.hot{border-color:var(--acc);color:var(--acc)}
+.pill.soft{border-color:var(--ok);color:var(--ok)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.acts .btn{flex:1 1 120px}
+.empty{padding:28px;border-radius:20px;background:var(--card);text-align:center}
+.rules{margin-top:36px;padding:22px;border-radius:20px;border:1.5px solid var(--line)}
+.rules h2{font-size:24px;margin-bottom:10px}
+.rules ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.rules li::marker{color:var(--acc)}
+</style>
+<main class="wrap">
+ <p id="load">กำลังโหลดเมนู…</p>
+
+ <section id="v-random" class="hide" aria-labelledby="hR">
+  <h2 id="hR" class="hide">สุ่มเมนู</h2>
+  <div id="todayPlan"></div>
+  <div class="seg" role="group" aria-label="โหมด"><button id="mCook" aria-pressed="true">ทำเอง</button><button id="mOrder" aria-pressed="false">สั่งกิน</button></div>
+  <div class="fbar" id="fR"></div>
+  <div class="rollrow"><button id="roll" class="big">สุ่ม 3 เมนู</button><p id="rHint" class="sub"></p></div>
+  <div class="cards" id="cards"></div>
+  <div class="rules">
+   <h2>ระบบกันเบื่อของบ้านเรา</h2>
+   <ul>
+    <li><b>สุ่ม 3 เลือก 1</b> ให้คนในบ้านช่วยกันเลือกจาก 3 ตัวเลือก ไม่ต้องนั่งคิดเมนูเองทุกวัน</li>
+    <li><b>ไม่ซ้ำภายใน <span id="ruleDays">14</span> วัน</b> กด “กินอันนี้” ทุกครั้ง แล้วเมนูนั้นจะไม่ถูกสุ่มขึ้นมาอีกจนครบกำหนด ปรับจำนวนวันได้ในหน้าประวัติ</li>
+    <li><b>แต่ละวันมีธีม</b> จันทร์และพุธเป็นอาหารไทย อังคารจีน พฤหัสญี่ปุ่นหรือเกาหลี ศุกร์ฝรั่งหรืออิตาลี เสาร์อาหารรอบโลก อาทิตย์เป็นเมนูที่ยังไม่เคยกิน (เปลี่ยนได้ในหน้าแผนสัปดาห์)</li>
+    <li><b>ทุกวันมีจานไม่เผ็ดและจานนุ่ม</b> ตอนสุ่มลงแผน ระบบจะจัดให้มีอย่างน้อย 1 จานไม่เผ็ด และ 1 จานที่นุ่ม เคี้ยวง่ายสำหรับคุณยาย ถ้าเลือกเองแล้ววันไหนยังขาด จะมีป้ายเตือนในวันนั้น ส่วนเมนูเผ็ดมีวิธีทำแบบไม่เผ็ดเขียนไว้ในสูตร</li>
+    <li><b>แบบเดียวกันไม่ขึ้นติดกัน</b> เมนูที่เป็นแบบเดียวกัน เช่น กะเพราหมูกับกะเพราไก่ จะไม่ขึ้นพร้อมกันตอนสุ่ม 3 เมนู ไม่อยู่ในแผนสัปดาห์เดียวกัน และจะเว้นไป 3 วันหลังกิน</li>
+    <li><b>วันสั่งกินก็ใช้ตัวสุ่ม</b> เปิดโหมด “สั่งกิน” แล้วคัดลอกชื่อเมนูไปค้นในแอปสั่งอาหาร จะได้ไม่วนสั่งร้านเดิม</li>
+    <li><b>ผลัดกันเป็นคนเลือก</b> ให้แต่ละคนในบ้านเป็นคนกดเลือกคนละวัน ทุกคนจะได้กินของที่ชอบบ้าง</li>
+   </ul>
+  </div>
+ </section>
+
+<style>
+.phead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.phead h2,.sec h2{font-size:clamp(26px,4vw,34px)}
+.phead p{margin:6px 0 0;max-width:62ch}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.day{border-radius:20px;background:var(--card);padding:14px 16px 16px}
+.day.now{box-shadow:inset 0 0 0 2.5px var(--acc)}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.dh h3{font-size:20px;margin-right:auto}
+.dh h3 small{font:500 15px "IBM Plex Sans Thai",sans-serif;color:var(--sub)}
+.dh select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:6px 10px;font-size:15px;max-width:100%}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.sl{grid-column:1/-1;font-size:13px;color:var(--sub)}
+.dn{border:0;background:none;padding:0;text-align:left;font:600 18px Prompt,"IBM Plex Sans Thai",sans-serif;min-height:32px}
+.dn:hover{text-decoration:underline;text-decoration-color:var(--acc)}
+.mini{grid-column:1/2;font-size:14px;color:var(--sub)}
+.sa{grid-row:2/4;grid-column:2;display:flex;gap:6px;align-items:center}
+.ib{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);display:grid;place-items:center;padding:0}
+.ib svg{width:20px;height:20px}
+.ib[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ordered .slot .dn{color:var(--sub)}
+.oline{font-size:14px;color:var(--acc);margin:4px 0 0}
+.sec{margin-top:40px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.sg{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
+.sg h3{font-size:17px}
+.sg h3 small{display:block;font:500 13px "IBM Plex Sans Thai",sans-serif;color:var(--sub)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:16px}
+.chk input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--acc)}
+.chk input:checked+span{text-decoration:line-through;color:var(--sub)}
+.ptools{display:flex;flex-wrap:wrap;gap:8px}
+.psum{margin:14px 0;font-size:15px}
+.warn{color:var(--acc)}
+.item{border-top:1px solid var(--line);padding:10px 0}
+.irow{display:flex;align-items:flex-start;gap:10px}
+.irow .cb{width:26px;height:26px;margin:4px 0 0;flex:none;accent-color:var(--ok)}
+.ibody{flex:1}
+.item.done .dn{text-decoration:line-through;text-decoration-color:var(--sub);color:var(--sub)}
+.iacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding-left:36px}
+.iacts select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:4px 8px;font-size:15px;max-width:150px}
+.dempty{margin:0;padding:12px 0;color:var(--sub);font-size:15px;border-top:1px solid var(--line)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:13px}
+.bd{padding:2px 10px;border-radius:999px;border:1px solid var(--line)}
+.bd.ok{border-color:var(--ok);color:var(--ok)}
+.bd.no{border-color:var(--acc);color:var(--acc)}
+.note-in{width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 12px;font-size:15px;margin-top:10px}
+.saverow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.saverow input{flex:1 1 220px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 12px;font-size:16px}
+.svl li{gap:8px;padding:8px 0}
+.svl .ibody b{font-family:Prompt,sans-serif;font-weight:600}
+</style>
+ <section id="v-plan" class="hide">
+  <div class="phead">
+   <div><h2 id="pTitle">แผนอาหารประจำสัปดาห์</h2><p class="sub">แผนนี้ไม่ผูกกับวันที่ ใช้ซ้ำได้ทุกสัปดาห์และแก้ได้ตลอด เพิ่ม ลบ ย้ายวัน หรือสุ่มเปลี่ยนทีละจาน ติ๊กช่องหน้าเมนูเมื่อกินแล้ว แล้วระบบจะบันทึกลงประวัติให้</p></div>
+  </div>
+  <div id="powner" class="fam" style="margin:0 0 12px"></div>
+  <div class="ptools"><button id="pFill" class="btn pri">เติมวันที่ยังว่าง</button><button id="pRegen" class="btn">จัดใหม่ทั้งสัปดาห์</button><button id="pNew" class="btn">เริ่มสัปดาห์ใหม่</button><button id="pCopy" class="btn">คัดลอกแผน</button><button id="pClear" class="btn">ล้างแผน</button></div>
+  <p id="psum" class="psum sub"></p>
+  <div id="days" class="days"></div>
+  <div class="sec">
+   <div class="phead"><div><h2>แผนที่บันทึกไว้</h2><p class="sub">เก็บแผนที่ชอบไว้เรียกใช้ซ้ำ เช่น “สัปดาห์ปกติ” หรือ “สัปดาห์ลูกหลานมา”</p></div></div>
+   <div class="saverow"><input id="svName" type="text" maxlength="40" placeholder="ตั้งชื่อแผนนี้" aria-label="ชื่อแผนที่จะบันทึก"><button id="svBtn" class="btn pri">บันทึกแผนนี้</button></div>
+   <ul id="saved" class="hl svl"></ul>
+  </div>
+  <div class="sec">
+   <div class="phead"><div><h2>รายการซื้อของ</h2><p class="sub" id="shopNote"></p></div><button id="copyShop" class="btn">คัดลอกรายการ</button></div>
+   <div id="shop" class="shop"></div>
+  </div>
+ </section>
+
+<style>
+.search{width:100%;min-height:52px;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-size:17px}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:0 24px}
+.list li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.row{flex:1;display:grid;grid-template-columns:14px minmax(0,1fr);gap:2px 10px;align-items:baseline;border:0;background:none;padding:12px 0;text-align:left}
+.row i{width:12px;height:12px;border-radius:50%;background:var(--c);grid-row:1/3;align-self:center}
+.rn{font-weight:600;font-size:17px}
+.rm{font-size:14px;color:var(--sub)}
+.fav svg{fill:none;stroke:currentColor;stroke-width:2}
+.fav[aria-pressed=true]{background:none;color:var(--acc);border-color:var(--acc)}
+.fav[aria-pressed=true] svg{fill:currentColor}
+</style>
+ <section id="v-library" class="hide">
+  <input id="q" class="search" type="search" placeholder="ค้นชื่อเมนูหรือวัตถุดิบ เช่น ฟักทอง ไข่ แซลมอน" aria-label="ค้นหาเมนู">
+  <div class="fbar" id="fL"></div>
+  <div class="fbar"><select id="sort" aria-label="เรียงลำดับ"><option value="n">เรียงตามชื่อ</option><option value="m">ใช้เวลาน้อยก่อน</option><option value="new">ยังไม่เคยกินก่อน</option><option value="old">ไม่ได้กินนานที่สุดก่อน</option></select></div>
+  <p id="lCount" class="sub"></p>
+  <ul id="list" class="list"></ul>
+ </section>
+
+<style>
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.box{border-radius:20px;background:var(--card);padding:18px}
+.num{font:600 44px/1 Prompt,sans-serif;margin:8px 0 0}
+.track{height:14px;border-radius:99px;background:var(--bg);overflow:hidden;margin-top:10px}
+.track b{display:block;height:100%;background:var(--acc);border-radius:99px}
+.bars{display:grid;gap:8px;margin-top:8px}
+.bar{display:grid;grid-template-columns:76px minmax(0,1fr) 28px;gap:8px;align-items:center;font-size:14px}
+.bar div{height:12px;border-radius:99px;background:var(--bg)}
+.bar div b{display:block;height:100%;border-radius:99px;background:var(--c)}
+.hl{list-style:none;margin:8px 0 0;padding:0}
+.hl li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
+.hl li .dn{flex:1;font-size:16px}
+.hl time{font-size:14px;color:var(--sub);flex:none}
+.small{font-size:14px}
+.setrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.setrow select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:6px 12px;font-size:16px}
+</style>
+ <section id="v-history" class="hide">
+  <div class="stat">
+   <div class="box"><p class="sub" style="margin:0">ลองไปแล้ว</p><p class="num" id="tried">0</p><p class="small sub" style="margin:4px 0 0">จาก <span id="nAll">449</span> เมนู</p><div class="track"><b id="triedBar" style="width:0"></b></div></div>
+   <div class="box"><h3 style="font-size:18px">30 วันที่ผ่านมา กินอาหารชาติไหนบ้าง</h3><div class="bars" id="cBars"></div></div>
+   <div class="box"><h3 style="font-size:18px">ซ้ำบ่อยที่สุดใน 30 วัน</h3><ul class="hl" id="reps"></ul></div>
+  </div>
+  <div class="sec setrow"><label for="nDays">ไม่สุ่มเมนูที่กินไปแล้วภายใน</label><select id="nDays"><option>7</option><option>14</option><option>21</option><option>30</option><option>45</option></select><span>วัน</span></div>
+  <p id="sync" class="small sub"></p>
+  <div class="stat sec">
+   <div><h2>กินล่าสุด</h2><ul class="hl" id="hist"></ul></div>
+   <div><h2>เมนูโปรด</h2><ul class="hl" id="favs"></ul><h2 class="sec">เมนูที่ซ่อนไว้</h2><p class="small sub">เมนูที่ซ่อนจะไม่ถูกสุ่มและไม่อยู่ในแผน</p><ul class="hl" id="hidden"></ul></div>
+  </div>
+ </section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(15,10,5,.55);display:flex;justify-content:center;align-items:flex-end;z-index:20}
+.sheet{background:var(--bg);width:min(760px,100%);max-height:92%;overflow:auto;border-radius:24px 24px 0 0;padding:20px max(18px,4vw) 32px}
+@media(min-width:760px){.ov{align-items:center}.sheet{border-radius:24px;max-height:88%}}
+.shead{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}
+.shead .plate{width:110px;height:110px}
+.shead h2{font-size:clamp(26px,5vw,34px)}
+.xrow{position:sticky;top:-8px;display:flex;justify-content:flex-end;margin-bottom:-44px;pointer-events:none;z-index:1}
+.xrow button{pointer-events:auto}
+.shead{padding-right:80px}
+.sbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.sheet h3{font-size:20px;margin:20px 0 8px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--band);color:var(--bink);display:grid;place-items:center;font:600 15px Prompt,sans-serif}
+.note{padding:12px 16px;border-radius:14px;background:var(--card);margin-top:14px}
+.note b{display:block;font-family:Prompt,sans-serif;font-weight:600}
+.note.mild{border-left:5px solid var(--ok)}
+.fam{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px}
+.fam .sub{width:100%}
+.chip{font:inherit;font-size:15px;padding:8px 14px;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:inherit;cursor:pointer}
+.chip:hover{border-color:var(--acc)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.addplan{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.addplan .sub{width:100%}
+.pkt{display:grid;gap:10px;margin:22px 0 12px}
+.pkl{list-style:none;margin:0;padding:0}
+.pkl li{border-bottom:1px solid var(--line)}
+.pkl .row{width:100%;grid-template-columns:14px minmax(0,1fr) auto}
+.pkl .plus{grid-row:1/3;grid-column:3;align-self:center;font-weight:600;color:var(--acc);padding-left:8px}
+.toast button{margin-left:12px;background:none;border:1.5px solid currentColor;color:inherit;border-radius:10px;padding:4px 12px;min-height:36px;font-weight:600}
+.mrows{display:grid;gap:6px;margin:4px 0 14px}
+.mrow{display:flex;align-items:center;gap:8px}
+.mrow>span{flex:1;font-weight:600}
+.warnbox{border-left:5px solid var(--acc)}
+.who{border:0;background:none;font-size:14px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;flex:none}
+.code{font-family:Prompt,sans-serif;letter-spacing:2px;font-size:18px;color:var(--ink)}
+.note.heat{border-left:5px solid var(--band);margin-top:0}
+.fix{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fix li{padding:12px 16px;border-radius:14px;border:1.5px solid var(--line)}
+.fix b{display:block;color:var(--acc);font-weight:600}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:30;max-width:calc(100% - 32px);font-size:15px}
+</style>
+<div id="ov" class="ov hide" role="dialog" aria-modal="true" aria-labelledby="rT"><div class="sheet" id="sheet"></div></div>
+<div id="toast" class="toast hide" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CU=[["ไทย","#e8590c"],["จีน","#c92a2a"],["ญี่ปุ่น","#1c7ed6"],["เกาหลี","#7048e8"],["อิตาลี","#2f9e44"],["ตะวันตก","#9c6b3c"],["เวียดนาม","#0c8599"],["อินเดีย","#f08c00"],["เม็กซิกัน","#d6336c"],["อื่น ๆ","#5c677d"]];
+const CC=Object.fromEntries(CU);
+const TY=["ข้าวจานเดียว","เส้น","กับข้าว","แกง/ซุป","ยำ/สลัด","ของว่าง/เบา"];
+const PR=["หมู","ไก่","เนื้อ","กุ้ง/ทะเล","ปลา","ไข่","เต้าหู้/ผัก"];
+const HL=["ไม่เผ็ด","เผ็ดน้อย","เผ็ด"];
+const LV=["","ง่าย","ปานกลาง","ยาก"];
+const WD=["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
+const MO=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+const MAIN=new Set(["กับข้าว","ข้าวจานเดียว","เส้น","ของว่าง/เบา"]),SIDE=new Set(["แกง/ซุป","ยำ/สลัด"]);
+const THM=[
+ {n:"อาหารไทย",f:r=>r.c==="ไทย"},
+ {n:"จีน / ไทยจีน",f:r=>r.c==="จีน"},
+ {n:"ญี่ปุ่น / เกาหลี",f:r=>r.c==="ญี่ปุ่น"||r.c==="เกาหลี"},
+ {n:"ฝรั่ง / อิตาลี",f:r=>r.c==="อิตาลี"||r.c==="ตะวันตก"},
+ {n:"อาหารรอบโลก",f:r=>["เวียดนาม","อินเดีย","เม็กซิกัน","อื่น ๆ"].includes(r.c)},
+ {n:"เมนูที่ยังไม่เคยกิน",f:r=>!ever.has(r.id)},
+ {n:"อะไรก็ได้",f:()=>true}];
+const WDN=["จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์","อาทิตย์"],WDS=["จ.","อ.","พ.","พฤ.","ศ.","ส.","อา."];
+const DEFW=[0,1,0,2,3,4,5];
+const wdi=()=>(new Date().getDay()+6)%7;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>ymd(new Date());
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const ago=s=>Math.round((pd(today())-pd(s))/864e5);
+const dlabel=s=>{const d=pd(s);return {w:WD[d.getDay()],t:d.getDate()+" "+MO[d.getMonth()]}};
+
+const LS={get(k,d){try{const v=localStorage.getItem("mw."+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("mw."+k,JSON.stringify(v))}catch(e){}}};
+let H=LS.get("house","main"),HOUSES=LS.get("houses",[]);
+if(!Array.isArray(HOUSES))HOUSES=[];
+if(!HOUSES.some(h=>h&&h.id==="main"))HOUSES.unshift({id:"main",name:"บ้านของเรา"});
+if(!HOUSES.some(h=>h.id===H))H="main";
+const K=k=>H==="main"?k:"h."+H+"."+k;
+const P=p=>(H==="main"?"":"houses/"+H+"/")+p;
+const houseName=()=>(HOUSES.find(h=>h.id===H)||{}).name||"บ้านของเรา";
+const S={hist:[],fav:[],hide:[],saved:[],members:[],hplan:null,set:Object.assign({serv:5,days:14},LS.get("set",{})),shop:LS.get("shop",{})};
+Object.defineProperty(S,"plan",{get(){if(UI.po!=="house"){const m=S.members.find(x=>x.id===UI.po);if(m){if(!m.plan)m.plan=normPlan(null);return m.plan}UI.po="house"}return S.hplan},set(v){if(UI.po!=="house"){const m=S.members.find(x=>x.id===UI.po);if(m){m.plan=v;return}}S.hplan=v}});
+function normMember(m){m=m||{};return{id:String(m.id||uid()),name:String(m.name||"สมาชิก").slice(0,30),fav:(Array.isArray(m.fav)?m.fav:[]).map(Number),no:(Array.isArray(m.no)?m.no:[]).map(Number),allergy:String(m.allergy||"").slice(0,120),plan:m.plan?normPlan(m.plan):null,t:+m.t||Date.now(),local:!!m.local}}
+function loadLocal(){S.hist=LS.get(K("hist"),[]);S.fav=LS.get(K("fav"),[]);S.hide=LS.get(K("hide"),[]);S.hplan=LS.get(K("plan"),null);S.saved=LS.get(K("saved"),[]);S.members=(LS.get(K("members"),[])||[]).map(normMember)}
+const UI={po:"house",view:"random",mode:"cook",fR:{c:"",t:"",p:"",m:0,h0:false,g:false},fL:{c:"",t:"",p:"",m:0,h0:false,g:false},q:"",sort:"n",picks:[]};
+let R=[],byId={},ever=new Set(),last={},recent=new Set(),FAM={},recentF=new Set();
+
+/* ---------- quantities ---------- */
+const FR={"½":.5,"⅓":1/3,"⅔":2/3,"¼":.25,"¾":.75};
+const NUM="(\\d+(?:\\.\\d+)?[½⅓⅔¼¾]?|[½⅓⅔¼¾])";
+const UN="กก\\.|ก\\.|ชต\\.|ชช\\.|มล\\.|ถ้วย|ฟอง|เม็ด|กลีบ|หัว|ต้น|ใบ|ลูก|แว่น|ชิ้น|ไจ|กำ|แผ่น|หลอด|ราก|ดอก|แท่ง|ตัว|ซอง|ห่อ|ก้อน|กระป๋อง|ก้าน|ฝัก|เส้น|แพ็ก|แง่ง|ไม้";
+const RX=new RegExp(NUM+"(\\s*[–-]\\s*"+NUM+")?(\\s*)("+UN+")","g");
+const COUNT=new Set(["ฟอง","เม็ด","กลีบ","ต้น","ใบ","แว่น","ชิ้น","ราก","ดอก","แท่ง","ตัว","ซอง","ก้าน","ฝัก","เส้น","ไม้","แง่ง"]);
+const pv=s=>{const m=s.match(/^(\d+(?:\.\d+)?)?([½⅓⅔¼¾])?$/);return m?(m[1]?+m[1]:0)+(m[2]?FR[m[2]]:0):NaN};
+function rnd(v,u){
+ if(u==="ก."){if(v>=1000)return[Math.round(v/100)/10,"กก."];return[v>=100?Math.round(v/50)*50:Math.max(5,Math.round(v/10)*10),u]}
+ if(u==="กก.")return[Math.round(v*10)/10,u];
+ if(u==="มล.")return[Math.max(10,Math.round(v/10)*10),u];
+ if(COUNT.has(u))return[Math.max(1,Math.round(v)),u];
+ return[v<1?Math.max(.25,Math.round(v*4)/4):Math.round(v*2)/2,u]}
+function fmt(v){const w=Math.floor(v+1e-9),f=Math.round((v-w)*100)/100,fs={.25:"¼",.5:"½",.75:"¾"}[f];if(!f)return String(w);if(!fs)return String(Math.round(v*10)/10);return(w?String(w):"")+fs}
+function scale(t,f){
+ if(Math.abs(f-1)<1e-6)return t;
+ return t.replace(RX,(m,a,rg,b,sp,u,off,all)=>{
+  const after=all.slice(off+m.length,off+m.length+4);
+  if(/^\s*(\/|ต่อ)/.test(after))return m;
+  const A=pv(a);if(isNaN(A))return m;
+  const[x,u1]=rnd(A*f,u);
+  if(rg){const B=pv(b);if(isNaN(B))return m;const[y,u2]=rnd(B*f,u);return fmt(x)+"–"+fmt(y)+sp+u2}
+  return fmt(x)+sp+u1})}
+const show=s=>s.replace(/([\d½⅓⅔¼¾])\s*ชต\./g,"$1 ช้อนโต๊ะ").replace(/([\d½⅓⅔¼¾])\s*ชช\./g,"$1 ช้อนชา").replace(/(\d)\s*ก\./g,"$1 กรัม");
+const fac=r=>S.set.serv/r.b;
+
+/* ---------- derived ---------- */
+function derive(){
+ ever=new Set(S.hist.map(h=>h.r));last={};
+ for(const h of S.hist)if(!last[h.r]||h.d>last[h.r])last[h.r]=h.d;
+ recent=new Set(Object.keys(last).filter(k=>ago(last[k])<S.set.days).map(Number));
+ recentF=new Set(Object.keys(last).filter(k=>ago(last[k])<Math.min(3,S.set.days)).map(k=>byId[k]?.f).filter(Boolean));
+}
+const okF=(r,f)=>(!f.c||r.c===f.c)&&(!f.t||r.t===f.t)&&(!f.p||r.p===f.p)&&(!f.m||r.m<=f.m)&&(!f.h0||r.h===0)&&(!f.g||r.g===1);
+function pick(pool){
+ if(!pool.length)return null;
+ const w=pool.map(r=>(ever.has(r.id)?1:2)*(S.fav.includes(r.id)?1.5:1));
+ let x=Math.random()*w.reduce((a,b)=>a+b,0);
+ for(let i=0;i<pool.length;i++){x-=w[i];if(x<=0)return pool[i]}
+ return pool[pool.length-1]}
+
+/* ---------- small renderers ---------- */
+const CHILI='<path d="M71 17c7 3 11 11 8 19-3-5-8-8-14-8 1-5 2-8 6-11z" fill="#e03131"/><path d="M71 17c1-3 3-5 6-5" stroke="#2f9e44" stroke-width="3" fill="none" stroke-linecap="round"/>';
+function plate(r){
+ let g="";
+ for(let k=0;k<7;k++){const a=((r.id*47+k*53)%360)*Math.PI/180,d=6+((r.id*13+k*9)%16);
+  g+=`<circle cx="${(50+Math.cos(a)*d).toFixed(1)}" cy="${(50+Math.sin(a)*d).toFixed(1)}" r="${2.5+((r.id+k)%4)}" fill="${k%3===0?"rgba(255,255,255,.8)":k%3===1?"rgba(0,0,0,.2)":"rgba(255,230,150,.85)"}"/>`}
+ return `<svg class="plate" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="52" cy="55" rx="46" ry="45" fill="rgba(0,0,0,.12)"/><circle cx="50" cy="50" r="46" fill="var(--plate)"/><circle cx="50" cy="50" r="38" fill="none" stroke="var(--line)" stroke-width="1.5"/><circle cx="50" cy="50" r="29" fill="${CC[r.c]}"/><circle cx="43" cy="42" r="14" fill="rgba(255,255,255,.14)"/>${g}${r.h?CHILI:""}</svg>`}
+function pills(r){
+ return `<span class="pill">${r.m} นาที</span><span class="pill${r.h?" hot":""}">${HL[r.h]}</span>${r.g?'<span class="pill soft">นุ่ม เคี้ยวง่าย</span>':""}<span class="pill">${LV[r.l]}</span>`}
+const tag=r=>`<span class="tag" style="--c:${CC[r.c]}"><i></i>${esc(r.c)} · ${esc(r.t)}</span>`;
+const mini=r=>`${esc(r.c)} · ${r.m} นาที · ${HL[r.h]}${r.g?" · นุ่ม":""}`;
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.2 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.6 0 5.6 3.7 4 6.9C19 15.6 12 20 12 20z"/></svg>';
+const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const SHUF='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.5 4-3.5M13 9.5c1-2 2-2.5 4-2.5h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>';
+const PEN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg>';
+const TRASH='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13"/></svg>';
+function toast(t,undo){const e=$("toast");e.textContent=t;if(undo){const b=document.createElement("button");b.textContent="เลิกทำ";b.onclick=()=>{e.classList.add("hide");undo()};e.append(b)}e.classList.remove("hide");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.add("hide"),undo?6000:2600)}
+
+function filterBar(id,f){
+ const opt=(v,t,cur)=>`<option value="${esc(v)}"${String(cur)===String(v)?" selected":""}>${esc(t)}</option>`;
+ $(id).innerHTML=
+  `<select id="${id}-c" data-k="c" aria-label="สัญชาติ">${opt("","ทุกสัญชาติ",f.c)}${CU.map(c=>opt(c[0],c[0],f.c)).join("")}</select>`+
+  `<select id="${id}-t" data-k="t" aria-label="ประเภท">${opt("","ทุกประเภท",f.t)}${TY.map(t=>opt(t,t,f.t)).join("")}</select>`+
+  `<select id="${id}-p" data-k="p" aria-label="วัตถุดิบหลัก">${opt("","ทุกวัตถุดิบหลัก",f.p)}${PR.map(t=>opt(t,t==="ไก่"?"ไก่ / เป็ด":t,f.p)).join("")}</select>`+
+  `<select id="${id}-m" data-k="m" aria-label="เวลาทำ">${opt(0,"ทุกระยะเวลา",f.m)}${[20,30,45,60].map(m=>opt(m,"ไม่เกิน "+m+" นาที",f.m)).join("")}</select>`+
+  `<button id="${id}-h0" class="tog" data-k="h0" aria-pressed="${f.h0}">ไม่เผ็ด</button><button id="${id}-g" class="tog" data-k="g" aria-pressed="${f.g}">นุ่ม เคี้ยวง่าย</button>`}
+function bindFilter(id,key,after){
+ $(id).addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;UI[key][k]=k==="m"?+e.target.value:e.target.value;after()});
+ $(id).addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;const k=b.dataset.k;UI[key][k]=!UI[key][k];b.setAttribute("aria-pressed",UI[key][k]);after()})}
+
+/* ---------- random ---------- */
+function roll(){
+ const f=UI.fR;
+ let pool=R.filter(r=>okF(r,f)&&!S.hide.includes(r.id));
+ const fresh=pool.filter(r=>!recent.has(r.id)&&!(r.f&&recentF.has(r.f)));
+ let relaxed=false;
+ if(fresh.length>=3)pool=fresh;else relaxed=pool.length>fresh.length;
+ const out=[];
+ const sf=r=>!out.some(o=>o.f&&o.f===r.f);
+ for(let i=0;i<3;i++){const p=pick(pool.filter(r=>!out.includes(r)&&sf(r)&&!out.some(o=>o.c===r.c&&pool.filter(z=>!out.includes(z)&&z.c!==o.c).length>3)));const q=p||pick(pool.filter(r=>!out.includes(r)&&sf(r)))||pick(pool.filter(r=>!out.includes(r)));if(!q)break;out.push(q)}
+ UI.picks=out.map(r=>r.id);UI.none=!out.length;
+ $("rHint").textContent=!out.length?"":relaxed?"เมนูที่ตรงเงื่อนไขเหลือน้อย เลยรวมเมนูที่เพิ่งกินไปด้วย":"ข้ามเมนูที่กินไปแล้วใน "+S.set.days+" วันล่าสุด และไม่ให้เมนูแบบเดียวกันขึ้นซ้ำกัน";
+ drawCards()}
+function drawCards(){
+ const rs=UI.picks.map(i=>byId[i]).filter(Boolean),ord=UI.mode==="order";
+ $("roll").textContent=rs.length?"สุ่มใหม่":"สุ่ม 3 เมนู";
+ if(!rs.length){$("cards").innerHTML=UI.none?'<div class="empty">ไม่มีเมนูที่ตรงกับตัวกรองนี้ ลองเอาตัวกรองออกบางอัน</div>':'<div class="empty">กด “สุ่ม 3 เมนู” แล้วให้คนในบ้านช่วยกันเลือก 1 อย่าง</div>';return}
+ $("cards").innerHTML=rs.map(r=>`<article class="card">${plate(r)}<div>${tag(r)}<h3>${esc(r.n)}</h3><p class="en">${esc(r.e)}</p><div class="meta">${pills(r)}</div></div><div class="acts">${ord?`<button class="btn" data-copy="${r.id}">คัดลอกชื่อไปค้น</button><button class="btn pri" data-eat="${r.id}">สั่งอันนี้</button>`:`<button class="btn" data-open="${r.id}">ดูสูตร</button><button class="btn pri" data-eat="${r.id}">กินอันนี้</button>`}</div></article>`).join("")}
+function drawToday(){
+ const w=wdi(),d=S.hplan?.days?.[w],its=d?d.items.filter(it=>byId[it.r]):[];
+ if(!its.length){$("todayPlan").innerHTML="";return}
+ $("todayPlan").innerHTML=`<div class="todaybar"><b>แผนวัน${WDN[w]}${d.o?" (สั่งกิน)":""}</b>${its.map(it=>`<button class="link" data-open="${it.r}">${esc(byId[it.r].n)}${it.done?" ✓":""}</button>`).join('<span class="sub">+</span>')}<span class="sub small">ถ้าเปลี่ยนใจ สุ่มใหม่ด้านล่างได้</span></div>`}
+/* ---------- plan (weekly, not tied to dates) ---------- */
+const blankPlan=()=>({v:2,days:DEFW.map(th=>({th,o:false,note:"",items:[]}))});
+function normPlan(p){
+ if(p&&p.v===2&&Array.isArray(p.days)&&p.days.length===7){
+  p.days.forEach((d,i)=>{d.items=(Array.isArray(d.items)?d.items:[]).filter(it=>it&&it.r!=null).map(it=>({u:String(it.u||uid()),r:+it.r,done:!!it.done}));if(d.th==null||!THM[d.th])d.th=DEFW[i];d.note=String(d.note||"");d.o=!!d.o});return p}
+ const np=blankPlan();
+ if(p&&p.start&&Array.isArray(p.days))p.days.forEach((d,i)=>{const w=(pd(addD(p.start,i)).getDay()+6)%7,nd=np.days[w];if(d.th!=null&&THM[d.th])nd.th=d.th;nd.o=!!d.o;[d.a,d.b].forEach(r=>{if(r!=null)nd.items.push({u:uid(),r:+r,done:false})})});
+ return np}
+function changePlan(fn,msg){const before=JSON.stringify(S.plan);fn();savePlan();if(msg)toast(msg,()=>{S.plan=JSON.parse(before);savePlan();toast("เลิกทำแล้ว")})}
+const PM=r=>MAIN.has(r.t)&&r.t!=="ของว่าง/เบา";
+function planIds(exU){const s=new Set();S.plan.days.forEach(d=>d.items.forEach(it=>{if(it.u!==exU)s.add(it.r)}));return s}
+function suggest(di,kind,exU,avoid){
+ const d=S.plan.days[di],th=THM[d.th]||THM[6],used=planIds(exU);
+ const uF=new Set([...used].map(i=>byId[i]?.f).filter(Boolean));
+ if(avoid!=null){used.add(avoid);if(byId[avoid]?.f)uF.add(byId[avoid].f)}
+ const oth=d.items.filter(it=>it.u!==exU).map(it=>byId[it.r]).filter(Boolean);
+ const h0=oth.some(r=>r.h===0),g1=oth.some(r=>r.g===1);
+ const req=r=>!oth.length||((h0||r.h===0)&&(g1||r.g===1));
+ const prev=S.plan.days[(di+6)%7].items.map(it=>byId[it.r]?.p).filter(Boolean);
+ const kf=kind==="b"?r=>SIDE.has(r.t):kind==="a"?PM:r=>r.t!=="ของว่าง/เบา";
+ const base=R.filter(r=>kf(r)&&!S.hide.includes(r.id)&&!used.has(r.id)&&!recent.has(r.id)&&!(r.f&&(uF.has(r.f)||recentF.has(r.f))));
+ const inTh=base.filter(th.f);
+ const tries=[inTh.filter(r=>req(r)&&!prev.includes(r.p)),inTh.filter(req),base.filter(req),inTh,base,R.filter(r=>kf(r)&&!used.has(r.id)&&!S.hide.includes(r.id))];
+ for(const t of tries){const x=pick(t);if(x)return x}
+ return null}
+function nextKind(d){const rs=d.items.map(it=>byId[it.r]).filter(Boolean);return !rs.some(PM)?"a":!rs.some(r=>SIDE.has(r.t))?"b":"any"}
+function fillDay(di){const d=S.plan.days[di];for(const k of["a","b"]){const x=suggest(di,k);if(x)d.items.push({u:uid(),r:x.id,done:false})}}
+function fillEmpty(){let n=0;S.plan.days.forEach((d,i)=>{if(!d.items.length){fillDay(i);n++}});return n}
+const findIt=(di,u)=>S.plan.days[di]?.items.find(it=>it.u===u);
+function planCounts(){const fc={};S.plan.days.forEach(d=>d.items.forEach(it=>{const f=byId[it.r]?.f;if(f)fc[f]=(fc[f]||0)+1}));return fc}
+function drawPlan(){
+ drawOwner();
+ const p=S.plan,tw=wdi();
+ if(!$("days").contains(document.activeElement)||!document.activeElement.matches("input.note-in,select")){
+ const all=p.days.flatMap(d=>d.items.map(it=>byId[it.r]).filter(Boolean));
+ const dupF=Object.entries(planCounts()).filter(x=>x[1]>1).map(([f,n])=>f+" "+n+" ครั้ง");
+ const nd=p.days.reduce((s,d)=>s+d.items.filter(it=>it.done&&byId[it.r]).length,0),empty=p.days.filter(d=>!d.items.length).length;
+ $("psum").innerHTML=all.length?`ทั้งสัปดาห์ ${all.length} เมนู · ไม่เผ็ด ${all.filter(r=>r.h===0).length} · นุ่ม ${all.filter(r=>r.g).length} · กินแล้ว ${nd}${empty?" · ยังว่าง "+empty+" วัน":""}${dupF.length?`<br><span class="warn">แบบเดียวกันซ้ำในสัปดาห์: ${esc(dupF.join(", "))}</span>`:""}`:"แผนยังว่างอยู่ กด “เติมวันที่ยังว่าง” ให้ระบบจัดให้ หรือกด “+ เพิ่มเมนู” ในแต่ละวันเพื่อเลือกเอง";
+ $("days").innerHTML=p.days.map((d,i)=>{
+  const its=d.items.map(it=>({it,r:byId[it.r]})).filter(x=>x.r);
+  const h0=its.some(x=>x.r.h===0),g1=its.some(x=>x.r.g===1);
+  const mv=u=>`<select data-mv="${i}|${u}" aria-label="ย้ายไปวันอื่น"><option value="">ย้ายไป…</option>${WDN.map((w,j)=>j===i?"":`<option value="${j}">${w}</option>`).join("")}</select>`;
+  const item=({it,r})=>`<div class="item${it.done?" done":""}"><div class="irow"><input type="checkbox" class="cb" data-pdone="${i}|${it.u}"${it.done?" checked":""} aria-label="กิน ${esc(r.n)} แล้ว"><div class="ibody"><button class="dn" data-open="${r.id}">${esc(r.n)}</button><div class="mini">${mini(r)}</div></div></div><div class="iacts"><button class="ib" data-pre="${i}|${it.u}" aria-label="สุ่มเปลี่ยน ${esc(r.n)}">${SHUF}</button><button class="ib" data-pch="${i}|${it.u}" aria-label="เลือกเมนูอื่นแทน ${esc(r.n)}">${PEN}</button>${mv(it.u)}<button class="ib" data-pdel="${i}|${it.u}" aria-label="ลบ ${esc(r.n)} ออกจากแผน">${TRASH}</button></div></div>`;
+  return `<article class="day${i===tw?" now":""}${d.o?" ordered":""}"><div class="dh"><h3>${WDN[i]}${i===tw?" <small>· วันนี้</small>":""}</h3><select data-th="${i}" aria-label="ธีมวัน${WDN[i]}">${THM.map((h,j)=>`<option value="${j}"${j===d.th?" selected":""}>${h.n}</option>`).join("")}</select></div>${its.length?its.map(item).join(""):'<p class="dempty">ยังไม่มีเมนู</p>'}${its.length?`<div class="badges"><span class="bd ${h0?"ok":"no"}">${h0?"มีจานไม่เผ็ด":"ยังไม่มีจานไม่เผ็ด"}</span><span class="bd ${g1?"ok":"no"}">${g1?"มีจานนุ่มให้คุณยาย":"ยังไม่มีจานนุ่มให้คุณยาย"}</span></div>`:""}${d.o?'<p class="oline">วันนี้สั่งกิน: คัดลอกชื่อเมนูไปค้นในแอปสั่งอาหาร</p>':""}<input class="note-in" data-note="${i}" value="${esc(d.note)}" maxlength="80" placeholder="โน้ต เช่น กินนอกบ้าน หรือ ยายอยากกินปลา" aria-label="โน้ตวัน${WDN[i]}"><div class="dfoot"><button class="btn" data-padd="${i}">+ เพิ่มเมนู</button><button class="btn" data-prand="${i}">สุ่มเพิ่ม 1 จาน</button><button class="tog" data-ord="${i}" aria-pressed="${!!d.o}">สั่งกิน</button></div></article>`}).join("")}
+ drawSaved();drawShop()}
+function drawOwner(){
+ const el=$("powner"),m=S.members.find(x=>x.id===UI.po);
+ $("pTitle").textContent=m?"แผนอาหารของ"+m.name:"แผนอาหารประจำสัปดาห์";
+ if(!S.members.length){el.innerHTML="";return}
+ el.innerHTML=`<span class="small sub">แผนของ</span><button class="chip" data-po="house" aria-pressed="${UI.po==="house"}">ทั้งบ้าน</button>${S.members.map(x=>`<button class="chip" data-po="${esc(x.id)}" aria-pressed="${UI.po===x.id}">${esc(x.name)}</button>`).join("")}`}
+function planText(){return (UI.po==="house"?"แผนอาหารสัปดาห์นี้":"แผนอาหารของ"+(S.members.find(x=>x.id===UI.po)?.name||""))+"\n"+S.plan.days.map((d,i)=>{const n=d.items.map(it=>byId[it.r]?.n).filter(Boolean);return WDN[i]+": "+(n.length?n.join(" + "):"-")+(d.o?" (สั่งกิน)":"")+(d.note?" — "+d.note:"")}).join("\n")}
+function shopItems(){const out=[];S.plan.days.forEach((d,i)=>{if(d.o)return;d.items.forEach(it=>{const r=byId[it.r];if(r&&!it.done)out.push({key:it.u,r,day:WDN[i]})})});return out}
+function drawShop(){
+ const it=shopItems();
+ $("shopNote").textContent=it.length?"สำหรับ "+S.set.serv+" คน ไม่รวมวันที่สั่งกินและเมนูที่ติ๊กว่ากินแล้ว เช็กของในตู้ก่อน แล้วติ๊กสิ่งที่มีอยู่แล้วออก":"ยังไม่มีเมนูที่ต้องซื้อของ";
+ $("shop").innerHTML=it.map(x=>`<div class="sg"><h3>${esc(x.r.n)}<small>${x.day}</small></h3>${x.r.i.map((s,j)=>{const k=x.key+"|"+j;return `<label class="chk"><input type="checkbox" data-sk="${esc(k)}"${S.shop[k]?" checked":""}><span>${esc(show(scale(s,fac(x.r))))}</span></label>`}).join("")}</div>`).join("")}
+function shopText(){
+ return shopItems().map(x=>x.r.n+" ("+x.day+")\n"+x.r.i.map((s,j)=>S.shop[x.key+"|"+j]?null:"- "+show(scale(s,fac(x.r)))).filter(Boolean).join("\n")).join("\n\n")}
+function drawSaved(){
+ const L=[...S.saved].filter(s=>s&&Array.isArray(s.days)).sort((a,b)=>(b.t||0)-(a.t||0));
+ $("saved").innerHTML=L.length?L.map(s=>{const n=s.days.reduce((a,d)=>a+((d&&d.items)||[]).filter(it=>byId[it.r]).length,0),D=dlabel(ymd(new Date(s.t||Date.now())));return `<li><div class="ibody"><b>${esc(s.name||"แผนไม่มีชื่อ")}</b><div class="mini">${n} เมนู · บันทึกเมื่อ ${D.t}</div></div><button class="btn" data-sload="${esc(s.k)}">ใช้แผนนี้</button><button class="ib" data-sdel="${esc(s.k)}" aria-label="ลบแผน ${esc(s.name||"")}">${TRASH}</button></li>`}).join(""):'<li class="small sub">ยังไม่มีแผนที่บันทึกไว้</li>'}
+
+/* ---------- picker ---------- */
+let pickCtx=null;
+function openPicker(di,u){
+ if(openId==null&&pickCtx==null&&sheetCtx==null)lastFocus=document.activeElement;
+ openId=null;sheetCtx=null;pickCtx={di,u:u||null,q:"",th:false,h0:false,g:false,fav:false};
+ const d=S.plan.days[di],cur=u?byId[findIt(di,u)?.r]:null;
+ $("sheet").innerHTML=`<div class="xrow"><button class="btn" id="xBtn">ปิด</button></div><h2 id="rT" style="padding-right:80px">${cur?"เปลี่ยนเมนู":"เพิ่มเมนู"} · วัน${WDN[di]}</h2>${cur?`<p class="sub" style="margin:6px 0 0">แทน ${esc(cur.n)}</p>`:""}<div class="pkt"><input id="pkQ" class="search" type="search" placeholder="ค้นชื่อเมนูหรือวัตถุดิบ" aria-label="ค้นหาเมนู"><div class="fbar" style="margin:0"><button class="tog" data-pk="th" aria-pressed="false">ธีม${esc(THM[d.th].n)}</button><button class="tog" data-pk="h0" aria-pressed="false">ไม่เผ็ด</button><button class="tog" data-pk="g" aria-pressed="false">นุ่ม เคี้ยวง่าย</button><button class="tog" data-pk="fav" aria-pressed="false">เมนูโปรด</button></div></div><p id="pkN" class="small sub" style="margin:0 0 4px"></p><ul id="pkL" class="pkl"></ul>`;
+ drawPick();
+ $("ov").classList.remove("hide");document.body.style.overflow="hidden";$("sheet").scrollTop=0;$("xBtn").focus()}
+function drawPick(){
+ const c=pickCtx;if(!c||!$("pkL"))return;
+ const d=S.plan.days[c.di],q=c.q.trim().toLowerCase(),inPlan={},famIn={};
+ S.plan.days.forEach((x,i)=>x.items.forEach(it=>{(inPlan[it.r]=inPlan[it.r]||[]).push(WDS[i]);const f=byId[it.r]?.f;if(f&&it.u!==c.u)famIn[f]=WDS[i]}));
+ let rs=R.filter(r=>!S.hide.includes(r.id)&&(!q||(r.n+" "+r.e+" "+r.i.join(" ")).toLowerCase().includes(q))&&(!c.th||THM[d.th].f(r))&&(!c.h0||r.h===0)&&(!c.g||r.g===1)&&(!c.fav||S.fav.includes(r.id)));
+ rs.sort((a,b)=>(recent.has(a.id)-recent.has(b.id))||(!!inPlan[a.id]-!!inPlan[b.id])||a.n.localeCompare(b.n,"th"));
+ const n=rs.length;rs=rs.slice(0,60);
+ $("pkN").textContent=n?(n>60?"แสดง 60 จาก "+n+" เมนู พิมพ์ค้นเพื่อหาเพิ่ม":n+" เมนู"):"ไม่พบเมนู ลองคำอื่นหรือเอาตัวกรองออก";
+ $("pkL").innerHTML=rs.map(r=>{const w=[];if(inPlan[r.id])w.push("อยู่ในแผนแล้ว ("+inPlan[r.id].join(" ")+")");else if(r.f&&famIn[r.f])w.push("มี"+r.f+"แล้ว ("+famIn[r.f]+")");if(last[r.id])w.push("กินเมื่อ "+ago(last[r.id])+" วันก่อน");return `<li><button class="row" data-pick="${r.id}" style="--c:${CC[r.c]}"><i></i><span class="rn">${esc(r.n)}</span><span class="rm">${mini(r)}${w.length?` · <span class="warn">${esc(w.join(" · "))}</span>`:""}</span><span class="plus">เลือก</span></button></li>`}).join("")}
+
+/* ---------- library ---------- */
+function drawLib(){
+ const q=UI.q.trim().toLowerCase();
+ let rs=R.filter(r=>okF(r,UI.fL)&&(!q||(r.n+" "+r.e+" "+r.i.join(" ")).toLowerCase().includes(q)));
+ const s=UI.sort;
+ rs=[...rs].sort(s==="m"?(a,b)=>a.m-b.m:s==="new"?(a,b)=>(ever.has(a.id)-ever.has(b.id))||a.n.localeCompare(b.n,"th"):s==="old"?(a,b)=>(last[a.id]||"0").localeCompare(last[b.id]||"0"):(a,b)=>a.n.localeCompare(b.n,"th"));
+ $("lCount").textContent=rs.length+" เมนู"+(rs.length<R.length?" จาก "+R.length:"");
+ $("list").innerHTML=rs.map(r=>`<li><button class="row" data-open="${r.id}" style="--c:${CC[r.c]}"><i></i><span class="rn">${esc(r.n)}${S.hide.includes(r.id)?' <span class="sub small">(ซ่อนอยู่)</span>':""}</span><span class="rm">${esc(r.c)} · ${esc(r.t)} · ${r.m} นาที · ${HL[r.h]}${r.g?" · นุ่ม":""}${r.f&&FAM[r.f]?.length>1?" · มี "+FAM[r.f].length+" แบบ":""}${last[r.id]?" · กินล่าสุด "+ago(last[r.id])+" วันก่อน":""}</span></button><button class="ib fav" data-fav="${r.id}" aria-pressed="${S.fav.includes(r.id)}" aria-label="เมนูโปรด">${HEART}</button></li>`).join("")}
+
+/* ---------- history ---------- */
+function drawHist(){
+ $("tried").textContent=ever.size;$("triedBar").style.width=(ever.size/R.length*100)+"%";
+ const h30=S.hist.filter(h=>ago(h.d)<30&&byId[h.r]);
+ const cnt={};h30.forEach(h=>{const c=byId[h.r].c;cnt[c]=(cnt[c]||0)+1});
+ const mx=Math.max(1,...Object.values(cnt));
+ $("cBars").innerHTML=h30.length?CU.filter(c=>cnt[c[0]]).map(c=>`<div class="bar" style="--c:${c[1]}"><span>${c[0]}</span><div><b style="width:${cnt[c[0]]/mx*100}%"></b></div><span>${cnt[c[0]]}</span></div>`).join(""):'<p class="small sub">ยังไม่มีบันทึก</p>';
+ const rc={};h30.forEach(h=>rc[h.r]=(rc[h.r]||0)+1);
+ const top=Object.entries(rc).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ $("reps").innerHTML=top.length?top.map(([id,n])=>`<li><button class="dn" data-open="${id}">${esc(byId[id].n)}</button><time>${n} ครั้ง</time></li>`).join(""):'<li class="small sub">ยังไม่มีเมนูที่กินซ้ำ</li>';
+ const hs=[...S.hist].filter(h=>byId[h.r]).sort((a,b)=>b.d.localeCompare(a.d)||b.t-a.t).slice(0,80);
+ $("hist").innerHTML=hs.length?hs.map(h=>{const L=dlabel(h.d);return `<li><button class="dn" data-open="${h.r}">${esc(byId[h.r].n)}</button>${S.members.length?`<button class="who" data-who="${esc(h.k)}" aria-label="แก้ว่าใครกิน">${esc(whoText(h))}</button>`:""}<time>${L.w.slice(0,3)} ${L.t}</time><button class="ib" data-del="${esc(h.k)}" aria-label="ลบรายการนี้">×</button></li>`}).join(""):'<li class="small sub">ยังไม่มีบันทึก กด “กินอันนี้” หลังเลือกเมนู</li>';
+ $("favs").innerHTML=S.fav.filter(i=>byId[i]).map(i=>`<li><button class="dn" data-open="${i}">${esc(byId[i].n)}</button><button class="ib fav" data-fav="${i}" aria-pressed="true" aria-label="เอาออกจากเมนูโปรด">${HEART}</button></li>`).join("")||'<li class="small sub">กดรูปหัวใจในคลังเมนูเพื่อเก็บเมนูโปรด เมนูโปรดจะถูกสุ่มบ่อยขึ้นเล็กน้อย</li>';
+ $("hidden").innerHTML=S.hide.filter(i=>byId[i]).map(i=>`<li><button class="dn" data-open="${i}">${esc(byId[i].n)}</button><button class="btn" data-unhide="${i}">เลิกซ่อน</button></li>`).join("")||'<li class="small sub">ยังไม่มี</li>';
+ $("nDays").value=String(S.set.days);$("ruleDays").textContent=S.set.days}
+
+/* ---------- recipe sheet ---------- */
+let openId=null,lastFocus=null;
+function openR(id){
+ const r=byId[id];if(!r)return;
+ if(openId==null&&pickCtx==null&&sheetCtx==null)lastFocus=document.activeElement;
+ pickCtx=null;sheetCtx=null;
+ const sw=openId!==id;openId=id;const f=fac(r),ord=UI.mode==="order";const sib=r.f?(FAM[r.f]||[]).filter(i=>i!==r.id):[];
+ $("sheet").innerHTML=`<div class="xrow"><button class="btn" id="xBtn">ปิด</button></div><div class="shead">${plate(r)}<div>${tag(r)}<h2 id="rT">${esc(r.n)}</h2><p class="en">${esc(r.e)}</p></div></div>
+ <div class="meta">${pills(r)}</div>
+ ${sib.length?`<div class="fam"><span class="small sub">แบบอื่นของ${esc(r.f)}</span>${sib.map(i=>`<button class="chip" data-open="${i}">${esc(byId[i].n)}</button>`).join("")}</div>`:""}
+ <div class="sbar"><div class="serv" style="background:var(--card)"><button data-sv="-1" aria-label="ลดจำนวนคน">−</button><span>${S.set.serv} คน</span><button data-sv="1" aria-label="เพิ่มจำนวนคน">+</button></div>
+ <button class="btn pri" data-eat="${r.id}">${ord?"สั่งอันนี้":"กินวันนี้"}</button><button class="ib fav" data-fav="${r.id}" aria-pressed="${S.fav.includes(r.id)}" aria-label="เมนูโปรด">${HEART}</button>${ord?`<button class="btn" data-copy="${r.id}">คัดลอกชื่อ</button>`:""}</div>
+ <div class="addplan"><span class="small sub">ใส่ใน${UI.po==="house"?"แผนสัปดาห์":esc("แผนของ"+(S.members.find(x=>x.id===UI.po)?.name||""))} (กดอีกครั้งเพื่อเอาออก)</span>${WDN.map((w,i)=>{const on=S.plan.days[i].items.some(it=>it.r===r.id);return `<button class="chip" data-addto="${i}" data-rid="${r.id}" aria-pressed="${on}" aria-label="${on?"เอาออกจาก":"ใส่ใน"}แผนวัน${w}">${WDS[i]}</button>`}).join("")}</div>
+ ${S.members.length?memberBlock(r):""}
+ <h3>วัตถุดิบ <span class="sub small">สำหรับ ${S.set.serv} คน</span></h3>${r.i.map(s=>`<label class="chk"><input type="checkbox"><span>${esc(show(scale(s,f)))}</span></label>`).join("")}
+ <h3>วิธีทำ</h3><ol class="steps">${r.s.map(s=>`<li><span>${esc(show(s))}</span></li>`).join("")}</ol>
+ ${Math.abs(f-1)>.01?`<p class="small sub">ตัวเลขในขั้นตอนเขียนไว้สำหรับ ${r.b} คน ใช้ปริมาณตามรายการวัตถุดิบด้านบน ถ้าทำปริมาณมากขึ้นอาจต้องแบ่งผัดเป็น 2 รอบ</p>`:""}
+ ${r.d?`<h3>ไฟ เวลา และวิธีดูว่าสุก</h3><p class="note heat">${esc(show(r.d))}</p>`:""}
+ ${r.w?`<h3>จุดที่มักพลาดและวิธีแก้</h3><ul class="fix">${r.w.map(x=>{const[a,b]=x.split("→");return `<li><b>${esc(show(a.trim()))}</b>${b?`<span>${esc(show(b.trim()))}</span>`:""}</li>`}).join("")}</ul>`:""}
+ ${r.k?`<div class="note mild"><b>ทำแบบไม่เผ็ด</b>${esc(show(r.k))}</div>`:""}
+ ${r.x?`<div class="note"><b>เคล็ดลับ</b>${esc(show(r.x))}</div>`:""}
+ <div class="sbar"><button class="btn" data-hide="${r.id}">${S.hide.includes(r.id)?"เลิกซ่อนเมนูนี้":"ไม่ชอบ ซ่อนเมนูนี้"}</button>${last[r.id]?`<span class="small sub">กินล่าสุด ${ago(last[r.id])} วันก่อน</span>`:'<span class="small sub">ยังไม่เคยกิน</span>'}</div>`;
+ $("ov").classList.remove("hide");document.body.style.overflow="hidden";if(sw)$("sheet").scrollTop=0;$("xBtn").focus()}
+function closeR(){openId=null;pickCtx=null;sheetCtx=null;$("ov").classList.add("hide");document.body.style.overflow="";lastFocus?.focus?.()}
+
+/* ---------- houses + members ---------- */
+let sheetCtx=null;
+const XR='<div class="xrow"><button class="btn" id="xBtn">ปิด</button></div>';
+const kws=s=>String(s||"").split(/[,\s、\/]+/).map(x=>x.trim()).filter(x=>x.length>=2);
+const mname=id=>S.members.find(m=>m.id===id)?.name||"";
+function memberBlock(r){
+ const hay=r.n+" "+r.i.join(" ");
+ const al=S.members.map(m=>({m,k:kws(m.allergy).filter(k=>hay.includes(k))})).filter(x=>x.k.length);
+ return `${al.length?`<div class="note warnbox"><b>ระวัง</b>${al.map(x=>esc(x.m.name+" แพ้หรือไม่กิน "+x.k.join(", "))).join(" · ")}</div>`:""}<div class="mrows"><span class="small sub">คนในบ้าน (บันทึกไว้ดูเฉย ๆ ไม่มีผลกับการสุ่ม)</span>${S.members.map(m=>`<div class="mrow"><span>${esc(m.name)}</span><button class="tog" data-mlike="${esc(m.id)}|${r.id}" aria-pressed="${m.fav.includes(r.id)}">ชอบ</button><button class="tog" data-mno="${esc(m.id)}|${r.id}" aria-pressed="${m.no.includes(r.id)}">ไม่กิน</button></div>`).join("")}</div>`}
+function showSheet(){$("ov").classList.remove("hide");document.body.style.overflow="hidden";$("sheet").scrollTop=0;$("xBtn")?.focus()}
+function openSheet(ctx){if(openId==null&&pickCtx==null&&sheetCtx==null)lastFocus=document.activeElement;openId=null;pickCtx=null;sheetCtx=ctx;redrawSheet();showSheet()}
+function redrawSheet(){const c=sheetCtx;if(!c)return;if(c.m==="house")drawHouse();else if(c.m==="member")drawMember();else if(c.m==="who")drawWho()}
+function drawHouse(){
+ const cur=HOUSES.find(h=>h.id===H)||{name:houseName()};
+ $("sheet").innerHTML=XR+`<h2 id="rT" style="padding-right:80px">บ้านและสมาชิก</h2>
+ <h3>บ้านที่เปิดอยู่</h3>
+ <div class="saverow"><input id="hNameIn" type="text" maxlength="40" value="${esc(cur.name)}" aria-label="ชื่อบ้าน"><button id="hRename" class="btn">เปลี่ยนชื่อ</button></div>
+ <p class="small sub" style="margin:0 0 8px">${H==="main"?"บ้านหลักของแอปนี้ เปิดแอปจากเครื่องไหนก็เจอบ้านนี้":`รหัสบ้าน <b class="code">${esc(H)}</b> ให้คนในบ้านกด “เข้าร่วมบ้าน” แล้วใส่รหัสนี้ในเครื่องของเขา`}</p>${H!=="main"?'<button id="hCopy" class="btn">คัดลอกรหัสบ้าน</button>':""}
+ <h3>สมาชิกในบ้านนี้</h3>
+ <ul class="hl svl">${S.members.length?S.members.map(m=>`<li><div class="ibody"><button class="dn" data-mopen="${esc(m.id)}">${esc(m.name)}</button><div class="mini">ชอบ ${m.fav.length} · ไม่กิน ${m.no.length}${m.allergy?" · แพ้หรือไม่กิน "+esc(m.allergy):""}</div></div><button class="btn" data-mopen="${esc(m.id)}">แก้ไข</button></li>`).join(""):'<li class="small sub">ยังไม่มีสมาชิก เพิ่มชื่อคนในบ้านได้ เช่น ยาย พ่อ แม่</li>'}</ul>
+ <div class="saverow"><input id="mNewName" type="text" maxlength="30" placeholder="ชื่อสมาชิก เช่น ยาย" aria-label="ชื่อสมาชิกใหม่"><button id="mAdd" class="btn pri">เพิ่มสมาชิก</button></div>
+ <h3>บ้านทั้งหมดในเครื่องนี้</h3>
+ <ul class="hl svl">${HOUSES.map(h=>`<li><div class="ibody"><b>${esc(h.name)}</b><div class="mini">${h.id===H?"เปิดอยู่":h.id==="main"?"บ้านหลัก":"รหัส "+esc(h.id)}</div></div>${h.id===H?"":`<button class="btn" data-hsw="${esc(h.id)}">เปิด</button>`}${h.id==="main"||h.id===H?"":`<button class="ib" data-hrm="${esc(h.id)}" aria-label="เอา${esc(h.name)}ออกจากเครื่องนี้">${TRASH}</button>`}</li>`).join("")}</ul>
+ <div class="saverow"><input id="hNewName" type="text" maxlength="40" placeholder="ชื่อบ้านใหม่ เช่น บ้านคุณยาย" aria-label="ชื่อบ้านใหม่"><button id="hNew" class="btn">สร้างบ้านใหม่</button></div>
+ <div class="saverow"><input id="hCode" type="text" maxlength="6" placeholder="รหัสบ้าน 6 ตัว" aria-label="รหัสบ้านที่จะเข้าร่วม" autocapitalize="characters"><button id="hJoin" class="btn">เข้าร่วมบ้าน</button></div>
+ <p class="small sub">แต่ละบ้านมีแผน ประวัติ เมนูโปรด เมนูที่ซ่อน แผนที่บันทึกไว้ และสมาชิกแยกกัน ${db?"ใครก็ตามที่เปิดแอปนี้ได้และรู้รหัสบ้าน จะเห็นข้อมูลของบ้านนั้น":"ตอนนี้ข้อมูลเก็บในเครื่องนี้เท่านั้น"}</p>`}
+function drawMember(){
+ const m=S.members.find(x=>x.id===sheetCtx.id);if(!m){closeR();return}
+ const chips=l=>{const v=l.filter(i=>byId[i]);return v.length?`<div class="fam">${v.map(i=>`<button class="chip" data-open="${i}">${esc(byId[i].n)}</button>`).join("")}</div>`:'<p class="small sub">ยังไม่มี</p>'};
+ const hs=S.hist.filter(h=>byId[h.r]&&(!(h.w&&h.w.length)||h.w.includes(m.id))).sort((a,b)=>b.d.localeCompare(a.d)||b.t-a.t).slice(0,15);
+ $("sheet").innerHTML=XR+`<h2 id="rT" style="padding-right:80px">${esc(m.name)}</h2>
+ <div class="pkt"><label class="small sub" for="mName">ชื่อ</label><input id="mName" class="search" type="text" maxlength="30" value="${esc(m.name)}"><label class="small sub" for="mAllergy">แพ้หรือไม่กินวัตถุดิบ คั่นด้วยเครื่องหมายจุลภาค</label><input id="mAllergy" class="search" type="text" maxlength="120" value="${esc(m.allergy)}" placeholder="เช่น กุ้ง, ถั่วลิสง, ปลาร้า"><div class="sbar" style="margin:4px 0 0"><button id="mSave" class="btn pri">บันทึก</button><button class="btn" data-mplan="${esc(m.id)}">ดูแผนของ${esc(m.name)}</button></div></div>
+ <h3>ชอบ (${m.fav.length})</h3>${chips(m.fav)}
+ <h3>ไม่กิน (${m.no.length})</h3>${chips(m.no)}
+ <p class="small sub">กดปุ่ม “ชอบ” หรือ “ไม่กิน” ได้ในหน้าสูตรของแต่ละเมนู ส่วนวัตถุดิบที่แพ้ แอปจะขึ้นคำเตือนในหน้าสูตรที่มีวัตถุดิบนั้น</p>
+ <h3>ประวัติการกินล่าสุด</h3><ul class="hl">${hs.length?hs.map(h=>{const L=dlabel(h.d);return `<li><button class="dn" data-open="${h.r}">${esc(byId[h.r].n)}</button><time>${L.w.slice(0,3)} ${L.t}${h.w&&h.w.length?"":" · ทั้งบ้าน"}</time></li>`}).join(""):'<li class="small sub">ยังไม่มี</li>'}</ul>
+ <div class="sbar"><button class="btn" data-mdel="${esc(m.id)}">ลบสมาชิกนี้</button></div>`}
+function drawWho(){
+ const c=sheetCtx,h=S.hist.find(x=>x.k===c.k),r=h&&byId[h.r];if(!r){closeR();return}
+ const L=dlabel(h.d);
+ $("sheet").innerHTML=XR+`<h2 id="rT" style="padding-right:80px">ใครกิน ${esc(r.n)}</h2><p class="sub">${L.w} ${L.t}</p><div class="fam"><button class="chip" data-wall="1" aria-pressed="${!c.w.length}">ทั้งบ้าน</button>${S.members.map(m=>`<button class="chip" data-wt="${esc(m.id)}" aria-pressed="${c.w.includes(m.id)}">${esc(m.name)}</button>`).join("")}</div><div class="sbar"><button class="btn pri" id="wSave">บันทึก</button></div>`}
+const whoText=h=>h.w&&h.w.length?h.w.map(mname).filter(Boolean).join(", ")||"ทั้งบ้าน":"ทั้งบ้าน";
+function genCode(){const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let c="";const a=new Uint32Array(6);crypto.getRandomValues(a);for(const x of a)c+=A[x%A.length];return c}
+function setHouseName(id,name,write){const h=HOUSES.find(x=>x.id===id);if(h){h.name=name;LS.set("houses",HOUSES)}if(write&&db&&id===H)db.doc(P("state/house")).set({name}).catch(()=>{});$("houseName").textContent=houseName()}
+function ensurePlan(){const fresh=!S.hplan;S.hplan=normPlan(S.hplan);if(fresh){const po=UI.po;UI.po="house";fillEmpty();UI.po=po;S.hplan.fresh=1}LS.set(K("plan"),S.hplan)}
+function switchHouse(id){if(id===H)return;H=id;LS.set("house",H);UI.po="house";loadLocal();derive();ensurePlan();if(db)subscribe();refresh();toast("เปิด "+houseName()+" แล้ว")}
+let mw=Promise.resolve();
+function writeMember(m){if(db&&memLive){const b=JSON.parse(JSON.stringify({name:m.name,fav:m.fav,no:m.no,allergy:m.allergy,plan:m.plan||null,t:m.t}));const path=P("members/"+m.id);mw=mw.then(()=>db.doc(path).set(b)).catch(()=>{})}else m.local=true}
+function saveMember(m){writeMember(m);LS.set(K("members"),S.members)}
+function addMember(name){const m=normMember({name,t:Date.now()});S.members.push(m);saveMember(m);refresh();return m}
+function delMember(id){const m=S.members.find(x=>x.id===id);if(!m)return;S.members=S.members.filter(x=>x!==m);if(UI.po===id)UI.po="house";LS.set(K("members"),S.members);if(db&&memLive)db.doc(P("members/"+id)).delete().catch(()=>{});closeR();refresh();toast("ลบ "+m.name+" แล้ว",()=>{S.members.push(m);saveMember(m);refresh()})}
+async function setWho(k,w){const h=S.hist.find(x=>x.k===k);if(!h)return;
+ if(db&&!k.startsWith("l")){try{await db.doc(P("eaten/"+k)).set({r:h.r,d:h.d,t:h.t,w})}catch(e){toast("บันทึกไม่สำเร็จ");return}}
+ else{h.w=w;LS.set(K("hist"),S.hist);refresh()}}
+
+/* ---------- storage + sync ---------- */
+let db=null,prefsReady=false,planReady=false,histLive=false,savedLive=false,memLive=false,subs=[];const sessionLocal=[];
+function setSync(s){$("sync").textContent=s==="live"?"บันทึกร่วมกัน: ทุกเครื่องที่เปิด"+houseName()+"เห็นประวัติ แผน สมาชิก และเมนูโปรดชุดเดียวกัน":s==="slow"?"ยังเชื่อมต่อที่เก็บข้อมูลไม่ได้ ข้อมูลที่เห็นอาจยังไม่อัปเดต":s==="wait"?"กำลังเชื่อมต่อที่เก็บข้อมูล…":"บันทึกไว้ในเครื่องนี้เท่านั้น"}
+let pw=Promise.resolve(),plw=Promise.resolve();
+function savePrefs(){LS.set(K("fav"),S.fav);LS.set(K("hide"),S.hide);LS.set("set",S.set);if(db&&prefsReady){const b={fav:S.fav,hide:S.hide,days:S.set.days};const path=P("state/prefs");pw=pw.then(()=>db.doc(path).set(b)).catch(()=>{})}refresh()}
+function saveHousePlan(){if(S.hplan&&planReady)delete S.hplan.fresh;LS.set(K("plan"),S.hplan);if(db&&planReady){const b=JSON.parse(JSON.stringify(S.hplan)),path=P("state/plan");plw=plw.then(()=>db.doc(path).set(b)).catch(()=>{})}}
+function savePlan(){const m=UI.po!=="house"&&S.members.find(x=>x.id===UI.po);if(m)saveMember(m);else saveHousePlan();refresh()}
+function saveSavedLocal(){LS.set(K("saved"),S.saved);refresh()}
+async function savePlanAs(name){
+ const doc={name,t:Date.now(),days:S.plan.days.map(d=>({th:d.th,o:d.o,note:d.note,items:d.items.map(it=>({u:it.u,r:it.r,done:false}))}))};
+ if(db&&savedLive){try{await db.collection(P("plans")).add(doc);return true}catch(e){toast("บันทึกแผนไม่สำเร็จ");return false}}
+ S.saved.push({...doc,k:"l"+uid()});saveSavedLocal();return true}
+async function delSaved(k){
+ const s=S.saved.find(x=>x.k===k);if(!s)return;
+ if(db&&savedLive&&!k.startsWith("l")){try{await db.doc(P("plans/"+k)).delete()}catch(e){toast("ลบไม่สำเร็จ");return}}
+ else{S.saved=S.saved.filter(x=>x.k!==k);saveSavedLocal()}
+ toast("ลบแผน “"+(s.name||"")+"” แล้ว",async()=>{const{k:_,...rest}=s;if(db&&savedLive){try{await db.collection(P("plans")).add(rest)}catch(e){}}else{S.saved.push(s);saveSavedLocal()}})}
+async function addEaten(ids,d,w){
+ for(const id of ids){
+  const e={r:id,d:d||today(),t:Date.now(),w:w||[]};
+  if(db){try{await db.collection(P("eaten")).add(e)}catch(err){toast(err&&err.code==="quota_exceeded"?"ที่เก็บข้อมูลเต็ม ลบประวัติเก่าบางส่วนก่อน":"บันทึกไม่สำเร็จ ลองอีกครั้ง");return}}
+  else{e.k="l"+e.t+Math.random().toString(36).slice(2,6);e.h=H;S.hist.push(e);sessionLocal.push(e);LS.set(K("hist"),S.hist)}}
+ refresh()}
+async function delEaten(k){
+ if(db&&!k.startsWith("l")){try{await db.doc(P("eaten/"+k)).delete()}catch(e){toast("ลบไม่สำเร็จ")}}
+ else{S.hist=S.hist.filter(h=>h.k!==k);LS.set(K("hist"),S.hist);refresh()}}
+async function getDb(){
+ let d=null;try{d=await window.claude?.use?.("db")}catch(e){d=null}
+ if(d||window.claude?.use)return d||null;
+ try{
+  const r=await fetch("config.json",{cache:"no-store"});if(!r.ok)return null;
+  const c=await r.json();if(!c||!c.firebase)return null;
+  const v=c.firebaseVersion||"10.12.2",load=u=>new Promise((ok,no)=>{const x=document.createElement("script");x.src=u;x.onload=ok;x.onerror=no;document.head.append(x)});
+  for(const m of["app","auth","firestore"])await load("https://www.gstatic.com/firebasejs/"+v+"/firebase-"+m+"-compat.js");
+  firebase.initializeApp(c.firebase);await firebase.auth().signInAnonymously();return firebase.firestore()}catch(e){return null}}
+async function connect(){db=await getDb();if(!db){setSync("local");return}subscribe()}
+function subscribe(){
+ subs.forEach(u=>{try{if(typeof u==="function")u()}catch(e){}});subs=[];
+ histLive=prefsReady=planReady=savedLive=memLive=false;setSync("wait");
+ const h0=H,timer=setTimeout(()=>{if(!histLive&&H===h0)setSync("slow")},10000);
+ const on=(ref,fn,err)=>{try{subs.push(ref.onSnapshot(x=>{if(H===h0)fn(x)},e=>{if(H===h0&&err)err(e)}))}catch(e){}};
+ on(db.collection(P("eaten")),s=>{
+  if(!s.metadata.fromCache&&!histLive){histLive=true;clearTimeout(timer);setSync("live");sessionLocal.splice(0).filter(e=>e.h===h0).forEach(e=>db.collection(P("eaten")).add({r:e.r,d:e.d,t:e.t,w:e.w||[]}).catch(()=>{}))}
+  if(s.metadata.fromCache&&s.empty)return;
+  S.hist=s.docs.map(x=>{const v=x.data();return{k:x.id,r:+v.r,d:String(v.d||""),t:+v.t||0,w:Array.isArray(v.w)?v.w.map(String):[]}}).filter(h=>/^\d{4}-\d\d-\d\d$/.test(h.d));LS.set(K("hist"),S.hist);refresh()},
+  ()=>{clearTimeout(timer);db=null;setSync("local")});
+ on(db.doc(P("state/prefs")),s=>{if(!s.metadata.fromCache)prefsReady=true;if(s.exists){const v=s.data();S.fav=(v.fav||[]).map(Number);S.hide=(v.hide||[]).map(Number);if(v.days)S.set.days=+v.days;LS.set(K("fav"),S.fav);LS.set(K("hide"),S.hide);LS.set("set",S.set);refresh()}});
+ on(db.doc(P("state/plan")),s=>{if(!s.metadata.fromCache){planReady=true;if(!s.exists&&S.hplan){delete S.hplan.fresh;saveHousePlan()}}if(s.exists){const v=JSON.parse(JSON.stringify(s.data()));if((v.v===2||v.start)&&Array.isArray(v.days)){S.hplan=normPlan(v);LS.set(K("plan"),S.hplan);refresh()}}});
+ on(db.collection(P("plans")),s=>{
+  if(!s.metadata.fromCache&&!savedLive){savedLive=true;S.saved.filter(x=>String(x.k).startsWith("l")).forEach(x=>{const{k,...rest}=x;db.collection(P("plans")).add(rest).catch(()=>{})})}
+  if(s.metadata.fromCache&&s.empty)return;
+  S.saved=s.docs.map(x=>{const v=JSON.parse(JSON.stringify(x.data()));return{k:x.id,name:String(v.name||""),t:+v.t||0,days:Array.isArray(v.days)?v.days:[]}});LS.set(K("saved"),S.saved);refresh()});
+ on(db.doc(P("state/house")),s=>{if(s.exists){const n=String(s.data().name||"").slice(0,40);if(n&&n!==houseName()){setHouseName(h0,n,false);refresh()}}});
+ on(db.collection(P("members")),s=>{
+  if(!s.metadata.fromCache&&!memLive){memLive=true;const ids=new Set(s.docs.map(x=>x.id));S.members.filter(m=>m.local&&!ids.has(m.id)).forEach(m=>{m.local=false;writeMember(m)})}
+  if(s.metadata.fromCache&&s.empty)return;
+  const keepLocal=S.members.filter(m=>m.local);
+  S.members=s.docs.map(x=>normMember({id:x.id,...JSON.parse(JSON.stringify(x.data()))})).concat(keepLocal.filter(m=>!s.docs.some(x=>x.id===m.id))).sort((a,b)=>a.t-b.t);
+  LS.set(K("members"),S.members);refresh()})}
+/* ---------- views ---------- */
+const VIEWS=["random","plan","library","history"];
+function refresh(){
+ if(!R.length)return;derive();
+ $("sVal").textContent=S.set.serv+" คน";$("houseName").textContent=houseName();
+ drawToday();drawCards();drawPlan();drawLib();drawHist();
+ if(openId!=null){const y=$("sheet").scrollTop;openR(openId);$("sheet").scrollTop=y}else if(pickCtx)drawPick();else if(sheetCtx){const a=document.activeElement;if(!(a&&a.tagName==="INPUT"&&$("sheet").contains(a)))redrawSheet()}}
+function route(){
+ const h=location.hash.slice(1);UI.view=VIEWS.includes(h)?h:UI.view||"random";
+ VIEWS.forEach(v=>$("v-"+v).classList.toggle("hide",v!==UI.view||!R.length));
+ document.querySelectorAll("nav a").forEach(a=>{if(a.getAttribute("href")==="#"+UI.view)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})}
+function setMode(m){UI.mode=m;$("mCook").setAttribute("aria-pressed",m==="cook");$("mOrder").setAttribute("aria-pressed",m==="order");drawCards()}
+
+/* ---------- events ---------- */
+document.addEventListener("click",async e=>{
+ const b=e.target.closest("button");if(!b)return;const D=b.dataset;
+ if(D.open){openR(+D.open);return}
+ if(D.eat){const r=byId[+D.eat];await addEaten([r.id]);const it=S.hplan.days[wdi()].items.find(x=>x.r===r.id&&!x.done);if(it){it.done=true;saveHousePlan();refresh()}toast("บันทึกแล้ว: "+r.n);return}
+ if(D.copy){const r=byId[+D.copy];try{await navigator.clipboard.writeText(r.n);toast("คัดลอกแล้ว: "+r.n)}catch(err){toast("คัดลอกไม่ได้ ชื่อเมนูคือ "+r.n)}return}
+ if(D.fav){const id=+D.fav;S.fav=S.fav.includes(id)?S.fav.filter(x=>x!==id):[...S.fav,id];savePrefs();return}
+ if(D.hide){const id=+D.hide;const on=!S.hide.includes(id);S.hide=on?[...S.hide,id]:S.hide.filter(x=>x!==id);savePrefs();toast(on?"ซ่อนแล้ว จะไม่ถูกสุ่มอีก":"เลิกซ่อนแล้ว");return}
+ if(D.unhide){S.hide=S.hide.filter(x=>x!==+D.unhide);savePrefs();return}
+ if(D.del){delEaten(D.del);return}
+ if(D.sv){S.set.serv=Math.min(20,Math.max(1,S.set.serv+ +D.sv));LS.set("set",S.set);refresh();return}
+ if(D.ord){const d=S.plan.days[+D.ord];d.o=!d.o;savePlan();return}
+ if(D.padd){openPicker(+D.padd,null);return}
+ if(D.pch){const[i,u]=D.pch.split("|");openPicker(+i,u);return}
+ if(D.prand){const i=+D.prand,d=S.plan.days[i],x=suggest(i,nextKind(d));if(!x){toast("ไม่มีเมนูที่เข้าเงื่อนไขแล้ว");return}changePlan(()=>d.items.push({u:uid(),r:x.id,done:false}),"เพิ่ม "+x.n+" ในวัน"+WDN[i]);return}
+ if(D.pre){const[i,u]=D.pre.split("|"),it=findIt(+i,u),r=it&&byId[it.r];if(!r)return;const x=suggest(+i,SIDE.has(r.t)?"b":"a",u,r.id);if(!x){toast("ไม่มีเมนูอื่นที่เข้าเงื่อนไข");return}changePlan(()=>{it.r=x.id;it.done=false},"เปลี่ยนเป็น "+x.n);return}
+ if(D.pdel){const[i,u]=D.pdel.split("|"),d=S.plan.days[+i],r=byId[findIt(+i,u)?.r];changePlan(()=>{d.items=d.items.filter(x=>x.u!==u)},"เอา "+(r?r.n:"เมนู")+" ออกแล้ว");return}
+ if(D.pick){const r=byId[+D.pick],c=pickCtx;if(!r||!c)return;closeR();changePlan(()=>{const it=c.u&&findIt(c.di,c.u);if(it){it.r=r.id;it.done=false}else S.plan.days[c.di].items.push({u:uid(),r:r.id,done:false})},(c.u?"เปลี่ยนเป็น ":"เพิ่ม ")+r.n+" ในวัน"+WDN[c.di]);return}
+ if(D.pk&&pickCtx){pickCtx[D.pk]=!pickCtx[D.pk];b.setAttribute("aria-pressed",pickCtx[D.pk]);drawPick();return}
+ if(D.addto){const i=+D.addto,id=+D.rid,d=S.plan.days[i],ex=d.items.find(x=>x.r===id);changePlan(()=>{if(ex)d.items=d.items.filter(x=>x!==ex);else d.items.push({u:uid(),r:id,done:false})},(ex?"เอาออกจากวัน":"ใส่ในวัน")+WDN[i]+"แล้ว");return}
+ if(D.sload){const s=S.saved.find(x=>x.k===D.sload);if(!s)return;changePlan(()=>{S.plan=normPlan({v:2,days:s.days.map(d=>({th:d.th,o:d.o,note:d.note,items:(d.items||[]).filter(it=>byId[it.r]).map(it=>({u:uid(),r:+it.r,done:false}))}))})},"ใช้แผน “"+s.name+"” แล้ว");return}
+ if(D.sdel){delSaved(D.sdel);return}
+ if(D.house){openSheet({m:"house"});return}
+ if(D.hsw){switchHouse(D.hsw);return}
+ if(D.hrm){const h=HOUSES.find(x=>x.id===D.hrm);HOUSES=HOUSES.filter(x=>x.id!==D.hrm);LS.set("houses",HOUSES);redrawSheet();toast("เอา "+(h?h.name:"บ้าน")+" ออกจากเครื่องนี้แล้ว ข้อมูลของบ้านยังอยู่ เข้าร่วมใหม่ด้วยรหัสได้");return}
+ if(D.mopen){openSheet({m:"member",id:D.mopen});return}
+ if(D.mdel){delMember(D.mdel);return}
+ if(D.mplan){UI.po=D.mplan;closeR();location.hash="#plan";route();refresh();return}
+ if(D.po){UI.po=D.po;refresh();return}
+ if(D.mlike||D.mno){const[mid,rid]=(D.mlike||D.mno).split("|"),m=S.members.find(x=>x.id===mid),k=D.mlike?"fav":"no",o=D.mlike?"no":"fav",id=+rid;if(!m)return;if(m[k].includes(id))m[k]=m[k].filter(x=>x!==id);else{m[k]=[...m[k],id];m[o]=m[o].filter(x=>x!==id)}saveMember(m);refresh();return}
+ if(D.who){const h=S.hist.find(x=>x.k===D.who);if(h)openSheet({m:"who",k:h.k,w:[...(h.w||[])]});return}
+ if(D.wall&&sheetCtx){sheetCtx.w=[];drawWho();return}
+ if(D.wt&&sheetCtx){const w=sheetCtx.w;sheetCtx.w=w.includes(D.wt)?w.filter(x=>x!==D.wt):[...w,D.wt];drawWho();return}
+ if(b.id==="wSave"&&sheetCtx){const c=sheetCtx;closeR();await setWho(c.k,c.w);toast("บันทึกแล้ว");return}
+ if(b.id==="hRename"){const v=$("hNameIn").value.trim().slice(0,40);if(!v)return;setHouseName(H,v,true);redrawSheet();toast("เปลี่ยนชื่อบ้านแล้ว");return}
+ if(b.id==="hCopy"){try{await navigator.clipboard.writeText(H);toast("คัดลอกรหัส "+H+" แล้ว")}catch(e){toast("รหัสบ้านคือ "+H)}return}
+ if(b.id==="mAdd"){const v=$("mNewName").value.trim().slice(0,30);if(!v){$("mNewName").focus();return}addMember(v);$("mNewName").value="";redrawSheet();toast("เพิ่ม "+v+" แล้ว");return}
+ if(b.id==="mSave"&&sheetCtx){const m=S.members.find(x=>x.id===sheetCtx.id);if(!m)return;m.name=$("mName").value.trim().slice(0,30)||m.name;m.allergy=$("mAllergy").value.trim().slice(0,120);saveMember(m);document.activeElement?.blur?.();refresh();toast("บันทึกแล้ว");return}
+ if(b.id==="hNew"){const v=$("hNewName").value.trim().slice(0,40)||"บ้านใหม่",id=genCode();HOUSES.push({id,name:v});LS.set("houses",HOUSES);switchHouse(id);setHouseName(id,v,true);redrawSheet();return}
+ if(b.id==="hJoin"){const c=$("hCode").value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c)){toast("รหัสบ้านต้องมี 6 ตัวอักษร");return}if(!HOUSES.some(x=>x.id===c)){HOUSES.push({id:c,name:"บ้าน "+c});LS.set("houses",HOUSES)}switchHouse(c);redrawSheet();return}
+});
+$("sMinus").addEventListener("click",()=>{S.set.serv=Math.max(1,S.set.serv-1);LS.set("set",S.set);refresh()});
+$("sPlus").addEventListener("click",()=>{S.set.serv=Math.min(20,S.set.serv+1);LS.set("set",S.set);refresh()});
+$("roll").addEventListener("click",roll);
+$("mCook").addEventListener("click",()=>setMode("cook"));
+$("mOrder").addEventListener("click",()=>setMode("order"));
+$("pFill").addEventListener("click",()=>{let n=0;changePlan(()=>{n=fillEmpty()},null);toast(n?"เติมเมนูให้ "+n+" วันที่ยังว่างแล้ว":"ทุกวันมีเมนูแล้ว ถ้าอยากเปลี่ยนใช้ปุ่มสุ่มเปลี่ยนในแต่ละจาน")});
+$("pRegen").addEventListener("click",()=>changePlan(()=>{S.plan.days.forEach(d=>d.items=[]);fillEmpty()},"จัดใหม่ทั้งสัปดาห์แล้ว"));
+$("pClear").addEventListener("click",()=>changePlan(()=>{S.plan.days.forEach(d=>{d.items=[];d.note="";d.o=false})},"ล้างแผนแล้ว"));
+$("pNew").addEventListener("click",()=>{const sh=JSON.stringify(S.shop);changePlan(()=>{S.plan.days.forEach(d=>d.items.forEach(it=>it.done=false));S.shop={};LS.set("shop",S.shop)},"เริ่มสัปดาห์ใหม่แล้ว เมนูยังอยู่ครบ แค่ล้างเครื่องหมายกินแล้ว");});
+$("pCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(planText());toast("คัดลอกแผนแล้ว วางในไลน์ครอบครัวได้เลย")}catch(e){toast("คัดลอกไม่ได้ในหน้านี้")}});
+$("svBtn").addEventListener("click",async()=>{const el=$("svName"),name=el.value.trim()||("แผน "+dlabel(today()).t);if(!S.plan.days.some(d=>d.items.length)){toast("แผนยังว่างอยู่");return}if(await savePlanAs(name)){el.value="";toast("บันทึกแผน “"+name+"” แล้ว")}});
+$("copyShop").addEventListener("click",async()=>{const t=shopText();if(!t){toast("ยังไม่มีรายการ");return}try{await navigator.clipboard.writeText(t);toast("คัดลอกรายการซื้อของแล้ว วางในไลน์ได้เลย")}catch(e){toast("คัดลอกไม่ได้ในหน้านี้")}});
+$("days").addEventListener("change",async e=>{
+ const t=e.target,D=t.dataset;
+ if(D.th){t.blur();S.plan.days[+D.th].th=+t.value;savePlan();toast("เปลี่ยนธีมแล้ว ปุ่มสุ่มของวันนี้จะเลือกตามธีมใหม่");return}
+ if(D.note!=null){S.plan.days[+D.note].note=t.value.trim();savePlan();return}
+ if(D.mv){const[i,u]=D.mv.split("|"),j=+t.value;if(t.value==="")return;t.blur();const it=findIt(+i,u);if(!it)return;changePlan(()=>{S.plan.days[+i].items=S.plan.days[+i].items.filter(x=>x!==it);S.plan.days[j].items.push(it)},"ย้ายไปวัน"+WDN[j]+"แล้ว");return}
+ if(D.pdone){const[i,u]=D.pdone.split("|"),it=findIt(+i,u);if(!it)return;it.done=t.checked;savePlan();
+  if(t.checked){if(!S.hist.some(h=>h.r===it.r&&h.d===today()))await addEaten([it.r],null,UI.po==="house"?[]:[UI.po]);toast("บันทึกว่ากิน "+byId[it.r].n+" แล้ว")}
+  else{const h=[...S.hist].filter(h=>h.r===it.r&&h.d===today()).sort((a,b)=>b.t-a.t)[0];if(h)await delEaten(h.k)}}});
+$("days").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input.note-in"))e.target.blur()});
+$("shop").addEventListener("change",e=>{const k=e.target.dataset.sk;if(!k)return;if(e.target.checked)S.shop[k]=1;else delete S.shop[k];LS.set("shop",S.shop)});
+$("q").addEventListener("input",e=>{UI.q=e.target.value;drawLib()});
+$("sort").addEventListener("change",e=>{UI.sort=e.target.value;drawLib()});
+$("nDays").addEventListener("change",e=>{S.set.days=+e.target.value;savePrefs()});
+$("ov").addEventListener("click",e=>{if(e.target.id==="ov"||e.target.id==="xBtn")closeR()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(openId!=null||pickCtx||sheetCtx))closeR()});
+document.addEventListener("input",e=>{if(e.target.id==="pkQ"&&pickCtx){pickCtx.q=e.target.value;drawPick()}});
+bindFilter("fR","fR",()=>{if(UI.picks.length)roll()});
+bindFilter("fL","fL",drawLib);
+addEventListener("hashchange",route);
+addEventListener("claude:export",e=>e.detail.setRows("#list",R.map(r=>({"เมนู":r.n,"ชื่ออังกฤษ":r.e,"สัญชาติ":r.c,"ประเภท":r.t,"เวลา (นาที)":String(r.m),"ความเผ็ด":HL[r.h],"นุ่ม เคี้ยวง่าย":r.g?"ใช่":"",["วัตถุดิบ (สำหรับ "+S.set.serv+" คน)"]:r.i.map(s=>show(scale(s,fac(r)))).join("; "),"วิธีทำ":r.s.map((s,i)=>(i+1)+". "+show(s)).join(" "),"ไฟ เวลา และวิธีดูว่าสุก":r.d?show(r.d):"","จุดที่มักพลาดและวิธีแก้":(r.w||[]).map(show).join("; "),"ทำแบบไม่เผ็ด":r.k?show(r.k):"","เคล็ดลับ":r.x?show(r.x):"","เมนูโปรด":S.fav.includes(r.id)?"ใช่":""}))));
+
+/* ---------- start ---------- */
+async function load(){
+ const res=await fetch("recipes.json");
+ if(!res.body)return res.json();
+ const rd=res.body.getReader(),parts=[];let n=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;$("load").textContent="กำลังโหลดเมนู… "+Math.round(n/1024)+" KB"}
+ const all=new Uint8Array(n);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+ return JSON.parse(new TextDecoder().decode(all))}
+async function start(saved){
+ saved=saved||{};
+ if(saved.fR)Object.assign(UI.fR,saved.fR);if(saved.fL)Object.assign(UI.fL,saved.fL);
+ if(saved.q)UI.q=saved.q;if(saved.sort)UI.sort=saved.sort;if(saved.mode)UI.mode=saved.mode;if(Array.isArray(saved.picks))UI.picks=saved.picks;if(saved.view)UI.view=saved.view;if(saved.po)UI.po=saved.po;
+ filterBar("fR",UI.fR);filterBar("fL",UI.fL);$("q").value=UI.q;$("sort").value=UI.sort;
+ try{R=await load()}catch(e){$("load").textContent="โหลดเมนูไม่สำเร็จ ลองเปิดหน้านี้ใหม่อีกครั้ง";return}
+ R.forEach(r=>{byId[r.id]=r;if(r.f)(FAM[r.f]=FAM[r.f]||[]).push(r.id)});
+ $("nMenus").textContent=R.length;$("nAll").textContent=R.length;
+ $("load").classList.add("hide");
+ derive();
+ loadLocal();derive();ensurePlan();
+ if(!UI.picks.length)roll();
+ setMode(UI.mode);setSync("wait");
+ route();refresh();
+ window.claude?.hot?.snapshot?.(()=>({po:UI.po,view:UI.view,mode:UI.mode,fR:UI.fR,fL:UI.fL,q:UI.q,sort:UI.sort,picks:UI.picks}));
+ connect()}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

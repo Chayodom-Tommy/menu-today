@@ -1,0 +1,8 @@
+{
+  "firebase": {
+    "apiKey": "ใส่ค่าจาก Firebase",
+    "authDomain": "ชื่อโปรเจกต์.firebaseapp.com",
+    "projectId": "ชื่อโปรเจกต์",
+    "appId": "ใส่ค่าจาก Firebase"
+  }
+}
